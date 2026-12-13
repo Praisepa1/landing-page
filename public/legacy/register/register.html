@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — AI Engineering Masterclass</title>
+  <meta name="description"
+    content="Reserve your seat for the AI Engineering Masterclass — Cohort 01. Limited seats available.">
+  <link rel="icon" href="/images/Flyer1.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="stylesheet" href="/styles/register.css">
+
+  <!-- Paystack inline checkout -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+     HEADER (simplified — same brand mark, back link instead of nav)
+============================================================= -->
+  <header class="navbar">
+    <div class="wrap navbar__inner">
+      <a href="/" class="brand">
+        <span class="brand__mark">Ai</span>
+        <span class="brand__text">
+          <span class="brand__title">AI ENGINEERING<br><span class="brand__title-accent">MASTERCLASS</span></span>
+          <span class="brand__sub">Powered by Atrick Tech Academy</span>
+        </span>
+      </a>
+      <a href="/" class="back-link">← Back to course details</a>
+    </div>
+  </header>
+
+  <main class="register-page">
+    <div class="wrap register-page__grid">
+
+      <!-- ============================================================
+         LEFT: CONTEXT — what they're signing up for + requirements
+    ============================================================= -->
+      <aside class="register-info">
+        <span class="pill pill--green">COHORT 01 · LIMITED SEATS</span>
+        <h1>Reserve Your Spot in the AI Engineering Masterclass</h1>
+        <p class="register-info__desc">Fill out the form to secure your place. Our team will follow up on WhatsApp to
+          confirm your registration.</p>
+
+        <div class="requirements-box">
+          <h3>What You'll Need to Join</h3>
+          <ul class="requirements-list">
+            <li><span class="req-icon">💻</span> A laptop or smartphone with internet access</li>
+            <li><span class="req-icon">📧</span> A valid, regularly-checked email address</li>
+            <li><span class="req-icon">📱</span> A WhatsApp number for cohort updates and reminders</li>
+            <li><span class="req-icon">🕐</span> 2–3 hours per week for live sessions + practice</li>
+            <li><span class="req-icon">🙋</span> Willingness to participate — no coding or design background needed</li>
+          </ul>
+        </div>
+
+        <div class="cohort-facts">
+          <div class="cohort-fact"><span>Format</span><b>Live online + recordings</b></div>
+          <div class="cohort-fact"><span>Duration</span><b>8 modules</b></div>
+          <div class="cohort-fact"><span>Certificate</span><b>Yes, on completion</b></div>
+        </div>
+      </aside>
+
+      <!-- ============================================================
+         RIGHT: THE ACTUAL REGISTRATION FORM
+    ============================================================= -->
+      <section class="register-form-wrap">
+        <form class="register-form" id="registerForm" novalidate>
+
+          <div class="form-step" id="step1">
+            <p class="form-step__label">Step 1 of 3 — Your Details</p>
+
+            <div class="field">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g. Adaeze Okafor" required>
+              <span class="field__error" data-error-for="fullName"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                <span class="field__error" data-error-for="email"></span>
+              </div>
+              <div class="field">
+                <label for="phone">WhatsApp Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 0801 234 5678" required>
+                <span class="field__error" data-error-for="phone"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="age">Age <span class="req">*</span></label>
+                <input type="number" id="age" name="age" min="13" max="100" placeholder="e.g. 24" required>
+                <span class="field__error" data-error-for="age"></span>
+              </div>
+              <div class="field">
+                <label for="location">City / Location <span class="req">*</span></label>
+                <input type="text" id="location" name="location" placeholder="e.g. Lagos, Nigeria" required>
+                <span class="field__error" data-error-for="location"></span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--lg btn--full ripple" data-next="step2">Continue <span
+                aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="form-step" id="step2" hidden>
+            <p class="form-step__label">Step 2 of 3 — About You</p>
+
+            <div class="field">
+              <label for="occupation">Which best describes you? <span class="req">*</span></label>
+              <select id="occupation" name="occupation" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Student</option>
+                <option>Graduate / Job Seeker</option>
+                <option>Entrepreneur / Business Owner</option>
+                <option>Freelancer</option>
+                <option>Content Creator</option>
+                <option>Designer</option>
+                <option>Working Professional</option>
+                <option>Other</option>
+              </select>
+              <span class="field__error" data-error-for="occupation"></span>
+            </div>
+
+            <div class="field">
+              <label for="experience">Your experience with AI tools <span class="req">*</span></label>
+              <select id="experience" name="experience" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Complete beginner — never used AI tools</option>
+                <option>Some experience — used ChatGPT/similar casually</option>
+                <option>Comfortable — I use AI tools regularly</option>
+              </select>
+              <span class="field__error" data-error-for="experience"></span>
+            </div>
+
+            <div class="field">
+              <label for="goal">What do you most want to build? <span class="req">*</span></label>
+              <select id="goal" name="goal" required>
+                <option value="" disabled selected>Select one</option>
+                <option>A website or web app</option>
+                <option>Graphics, logos, or brand designs</option>
+                <option>Videos or short-form content</option>
+                <option>Scripts, blogs, or written content</option>
+                <option>I want to learn a bit of everything</option>
+              </select>
+              <span class="field__error" data-error-for="goal"></span>
+            </div>
+
+            <div class="field">
+              <label for="source">How did you hear about us?</label>
+              <select id="source" name="source">
+                <option value="" disabled selected>Select one</option>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>WhatsApp</option>
+                <option>Friend or colleague referral</option>
+                <option>Google search</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-step__nav">
+              <button type="button" class="btn btn--outline btn--lg" data-back="step1">← Back</button>
+              <button type="button" class="btn btn--primary btn--lg ripple" data-next="step3">Continue <span
+                  aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- ============================================================
+             STEP 3 — PAYMENT
+             Coupon (first 5 registrants free) -> Paystack or Bank Transfer
+        ============================================================= -->
+          <div class="form-step" id="step3" hidden>
+            <p class="form-step__label">Step 3 of 3 — Payment</p>
+
+            <!-- Coupon code -->
+            <div class="coupon-box">
+              <h4>🎟️ Have a coupon code?</h4>
+              <p>The first 5 people to register get their seat free. If you were given a code, enter it below.</p>
+              <div class="coupon-row">
+                <input type="text" id="couponCode" name="couponCode" placeholder="e.g. FIRST5FREE" maxlength="30">
+                <button type="button" class="btn btn--outline" id="applyCouponBtn">Apply</button>
+              </div>
+              <p class="coupon-status" id="couponStatus"></p>
+            </div>
+
+            <!-- Amount summary -->
+            <div class="amount-summary" id="amountSummary">
+              <span>Amount Due</span>
+              <b id="amountValue">₦5,000</b>
+            </div>
+
+            <!-- Payment method choice (hidden entirely if coupon waived) -->
+            <div id="paymentMethodSection">
+              <div class="field">
+                <label>Choose payment method <span class="req">*</span></label>
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="paystack" checked>
+                    <span class="payment-option__body">
+                      <b>Pay with Card</b>
+                      <span>Instant, auto-verified via Paystack</span>
+                    </span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="banktransfer">
+                    <span class="payment-option__body">
+                      <b>Bank Transfer</b>
+                      <span>Manual verification, upload proof</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Paystack panel -->
+              <div class="payment-method-panel is-active" id="panelPaystack">
+                <p class="field__hint">Clicking "Complete Registration" opens a secure Paystack checkout. Your payment
+                  is verified automatically — no need to wait for manual confirmation.</p>
+              </div>
+
+              <!-- Bank transfer panel -->
+              <div class="payment-method-panel" id="panelBankTransfer">
+                <div class="bank-details">
+                  <div class="bank-details__row"><span>Bank Name</span><b>UBA</b></div>
+                  <div class="bank-details__row"><span>Account Number</span><b>2209122499 <span
+                        class="bank-details__copy" data-copy="2209122499">Copy</span></b></div>
+                  <div class="bank-details__row"><span>Account Name</span><b>Tochukwu Patrick</b></div>
+                </div>
+
+                <div class="field" style="margin-top:16px;">
+                  <label>Upload payment screenshot <span class="req">*</span></label>
+                  <div class="upload-field" id="uploadDropzone">
+                    <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*">
+                    <span class="upload-field__icon">📤</span>
+                    <span class="upload-field__label">Click to upload or drag a screenshot here</span>
+                    <span class="upload-field__hint">JPG or PNG, up to 5MB</span>
+                  </div>
+                  <div class="upload-preview" id="uploadPreview">
+                    <img id="uploadPreviewImg" src="" alt="">
+                    <span class="upload-preview__name" id="uploadPreviewName"></span>
+                    <button type="button" class="upload-preview__remove" id="uploadRemoveBtn">Remove</button>
+                  </div>
+                  <span class="field__error" data-error-for="paymentScreenshot"></span>
+                  <span class="field__hint">Your seat will be confirmed on WhatsApp once we verify the transfer —
+                    usually within a few hours.</span>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span>I agree to the <a href="#" target="_blank">terms of enrollment</a> and understand this is a live,
+                cohort-based course with a set start date.</span>
+            </label>
+            <span class="field__error" data-error-for="terms"></span>
+
+            <label class="checkbox-field">
+              <input type="checkbox" id="updates" name="updates">
+              <span>Send me occasional updates about future cohorts and resources.</span>
+            </label>
+
+            <div class="form-step__nav">
+              <button type="button" class="btn btn--outline btn--lg" data-back="step2">← Back</button>
+              <button type="submit" class="btn btn--primary btn--lg ripple" id="submitBtn">Complete Registration <span
+                  aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- Progress indicator -->
+          <div class="form-progress" aria-hidden="true">
+            <span class="form-progress__dot is-active" data-progress="1"></span>
+            <span class="form-progress__dot" data-progress="2"></span>
+            <span class="form-progress__dot" data-progress="3"></span>
+          </div>
+        </form>
+
+        <!-- Success state, shown after submit -->
+        <div class="register-success" id="registerSuccess" hidden>
+          <span class="register-success__icon">✅</span>
+          <h2>You're In!</h2>
+          <p id="registerSuccessMsg">Thanks for registering. Tap below to message us on WhatsApp so we can confirm your
+            spot and add you to the cohort group.</p>
+          <div class="register-success__note" id="registerSuccessNote" hidden></div>
+          <div class="register-success__actions">
+            <a href="#" class="btn btn--whatsapp btn--lg ripple" id="whatsappLink" target="_blank" rel="noopener">💬
+              Confirm on WhatsApp</a>
+            <a href="/index.html" class="btn btn--outline btn--lg">Back to Course Details</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__bottom" style="border:none; padding-top:0;">&copy; 2026 AI Engineering Masterclass. All rights
+        reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/js/register.js"></script>
+</body>
+
+</html>
