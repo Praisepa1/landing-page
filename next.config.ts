@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
           source: "/register",
           destination: "/legacy/register/register.html",
         },
+        {
+          source: "/register/register.html",
+          destination: "/legacy/register/register.html",
+        },
         { source: "/styles/:path*", destination: "/legacy/styles/:path*" },
         { source: "/js/:path*", destination: "/legacy/js/:path*" },
         { source: "/images/:path*", destination: "/legacy/images/:path*" },

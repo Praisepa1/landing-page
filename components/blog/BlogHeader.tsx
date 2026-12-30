@@ -61,16 +61,15 @@ export function BlogHeader() {
           <Link
             href="/blog"
             aria-current={isBlogActive ? "page" : undefined}
-            className={`text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] ${
-              isBlogActive
-                ? "text-[#16A34A]"
-                : "text-[#12141C] hover:text-[#16A34A]"
-            }`}
+            className={`text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16A34A] ${isBlogActive
+              ? "text-[#16A34A]"
+              : "text-[#12141C] hover:text-[#16A34A]"
+              }`}
           >
             Blog
           </Link>
           <a
-            href="/register/register.html"
+            href="/register"
             className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#22C55E] px-5 py-2 text-sm font-semibold text-[#0B0F1A] shadow-sm transition-colors hover:bg-[#16A34A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
           >
             Register Now
@@ -157,7 +156,7 @@ export function BlogHeader() {
             </li>
             <li className="pt-1">
               <a
-                href="/register/register.html"
+                href="/register"
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#22C55E] px-5 py-2.5 text-sm font-semibold text-[#0B0F1A] hover:bg-[#16A34A] hover:text-white"
               >
