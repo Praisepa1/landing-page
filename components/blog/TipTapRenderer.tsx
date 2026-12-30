@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import {
   validateTipTapContent,
   type TipTapBlockNode,
-  type TipTapBlockquoteChild,
   type TipTapInlineNode,
   type TipTapListItemNode,
 } from "../../lib/validations/tiptap";
@@ -79,14 +78,14 @@ function renderListItem(
   return (
     <li key={key} className="leading-7">
       {item.content.map((child, idx) =>
-        renderBlockNode(child as TipTapBlockNode, `${key}-li-${idx}`, siteUrl),
+        renderBlockNode(child, `${key}-li-${idx}`, siteUrl),
       )}
     </li>
   );
 }
 
 function renderBlockNode(
-  node: TipTapBlockNode | TipTapBlockquoteChild,
+  node: TipTapBlockNode,
   key: string,
   siteUrl?: string,
 ): ReactNode {
@@ -141,7 +140,7 @@ function renderBlockNode(
       return (
         <ol
           key={key}
-          start={node.attrs?.start}
+          start={node.attrs?.start ?? undefined}
           className="my-4 list-decimal space-y-1.5 pl-6 text-slate-800"
         >
           {node.content.map((item, idx) =>

@@ -149,7 +149,7 @@ export function ArticleEditorForm({
       category_id: categoryId,
       tag_ids: tagIds,
       excerpt,
-      content_json: contentJson,
+      content_json: JSON.parse(JSON.stringify(contentJson)) as JSONContent,
       cover_image_url: coverImageUrl,
       cover_image_alt: coverImageAlt,
       featured,

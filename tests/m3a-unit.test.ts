@@ -361,6 +361,9 @@ describe("M3a TipTap Content Validation & Stripping", () => {
         supabaseUrl: TEST_SUPABASE_URL,
       });
       assert.equal(res.success, false);
+      if (!res.success) {
+        assert.notEqual(res.error, "Invalid input");
+      }
     }
 
     const hugeText = "a".repeat(520 * 1024);
@@ -372,6 +375,67 @@ describe("M3a TipTap Content Validation & Stripping", () => {
       { supabaseUrl: TEST_SUPABASE_URL },
     );
     assert.equal(hugeRes.success, false);
+  });
+
+  it("accepts valid nested TipTap structures (blocks inside listItem/blockquote, nullable orderedList start)", () => {
+    const nestedDoc = {
+      type: "doc",
+      content: [
+        {
+          type: "orderedList",
+          attrs: { start: null, type: null },
+          content: [
+            {
+              type: "listItem",
+              content: [
+                { type: "paragraph", content: [{ type: "text", text: "Step 1" }] },
+                {
+                  type: "codeBlock",
+                  attrs: { language: "ts" },
+                  content: [{ type: "text", text: "const ok = true;" }],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: "blockquote",
+          content: [
+            { type: "paragraph", content: [{ type: "text", text: "Quoted" }] },
+            {
+              type: "image",
+              attrs: { src: TEST_MEDIA_URL, alt: "Quoted image" },
+            },
+          ],
+        },
+      ],
+    };
+
+    const res = validateTipTapContent(nestedDoc, {
+      supabaseUrl: TEST_SUPABASE_URL,
+    });
+    assert.equal(res.success, true);
+
+    const badHeadingRes = validateTipTapContent(
+      {
+        type: "doc",
+        content: [
+          {
+            type: "heading",
+            attrs: { level: 1 },
+            content: [{ type: "text", text: "H1" }],
+          },
+        ],
+      },
+      { supabaseUrl: TEST_SUPABASE_URL },
+    );
+    assert.equal(badHeadingRes.success, false);
+    if (!badHeadingRes.success) {
+      assert.equal(
+        badHeadingRes.error,
+        "Headings must use level H2, H3, or H4.",
+      );
+    }
   });
 
   it("checks publishable content requires at least one non-whitespace text node or image", () => {
